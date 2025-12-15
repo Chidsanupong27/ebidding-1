@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
-import Stepper from "../components/committee/Stepper";
+// import Stepper from "../components/committee/Stepper";
 import InfoBox from "../components/committee/InfoBox";
 import WinnerSelectCard from "../components/committee/WinnerSelectCard";
 import WarningBox from "../components/committee/WarningBox";
 import { Trophy } from "lucide-react";
 
 export default function WinnerSelectPage() {
+  const { id } = useParams();
+
   const navigate = useNavigate();
 
   const medianPrice = 22014.72;
@@ -38,7 +40,7 @@ export default function WinnerSelectPage() {
 ผู้ชนะ: ${winner?.name}
 เหตุผล: ${reason || "ไม่ต้องระบุ"}`);
 
-    navigate("/committee/summary");
+    navigate(`/committee/summary/${id}`);
   };
 
   const handleSubmitReason = () => {
@@ -54,7 +56,6 @@ export default function WinnerSelectPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pb-24 relative overflow-hidden">
-
       {/* Glow Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-20 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl animate-pulse" />
@@ -62,7 +63,7 @@ export default function WinnerSelectPage() {
       </div>
 
       <div className="relative z-10">
-        <Stepper activeStep={3} />
+        {/* <Stepper activeStep={3} /> */}
 
         {/* ===== Header ===== */}
         <div className="text-center mt-6">

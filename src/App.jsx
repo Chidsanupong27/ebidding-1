@@ -15,11 +15,11 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/auction/:id" element={<Auction />} />
-        <Route path="/Committee" element={<CommitteePage />} />
-        <Route path="/Committee/verify" element={<CommitteeVerifyPage />} />
-        <Route path="/Committee/status" element={<BidOverviewPage />} />
-        <Route path="/Committee/winner" element={<WinnerSelectPage />} />
-        <Route path="/Committee/summary" element={<SummaryPage/>} />
+        <Route path="/Committee/:id" element={<CommitteePage />} />
+        <Route path="/Committee/verify/:id" element={<CommitteeVerifyPage />} />
+        <Route path="/Committee/status/:id" element={<BidOverviewPage />} />
+        <Route path="/Committee/winner/:id" element={<WinnerSelectPage />} />
+        <Route path="/Committee/summary/:id" element={<SummaryPage/>} />
         <Route path="/completed/:id" element={<CompletedPage />} />
     
       </Routes>

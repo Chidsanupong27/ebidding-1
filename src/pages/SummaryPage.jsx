@@ -1,6 +1,6 @@
 import { ClipboardCheck } from "lucide-react";
 
-import Stepper from "../components/committee/Stepper";
+import { useParams } from "react-router-dom";
 import InfoBox from "../components/committee/InfoBox";
 import WinnerInfoCard from "../components/committee/WinnerInfoCard";
 import WorkDurationForm from "../components/committee/WorkDurationForm";
@@ -16,6 +16,8 @@ const WINNER = {
 const MEDIAN_PRICE = 22014.72;
 
 export default function SummaryPage() {
+  const { id } = useParams();
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pb-32 relative overflow-hidden">
       {/* ===== Background Glow ===== */}
@@ -25,7 +27,7 @@ export default function SummaryPage() {
       </div>
 
       <div className="relative z-10">
-        <Stepper activeStep={3} />
+       
 
         {/* ===== Title ===== */}
         <div className="flex justify-center mt-6">

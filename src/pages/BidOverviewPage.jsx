@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Stepper from "../components/committee/Stepper";
+import { useParams } from "react-router-dom";
 import InfoBox from "../components/committee/InfoBox";
 import CompanyCard from "../components/committee/CompanyCard";
 import CentralFilesSection from "../components/committee/CentralFilesSection";
@@ -7,6 +7,7 @@ import { BarChart2 } from "lucide-react";
 import { sendRequestNewPriceEmail } from "../utils/sendEmail";
 
 export default function BidOverviewPage() {
+  const { id } = useParams();
   const medianPrice = 22014.72;
 
   // ============= STATE หลัก =============
@@ -120,7 +121,7 @@ export default function BidOverviewPage() {
       </div>
 
       <div className="relative z-10">
-        <Stepper activeStep={2} />
+        {/* <Stepper activeStep={2} /> */}
 
         {/* ===== Header ===== */}
         <div className="text-center mt-6">

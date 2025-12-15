@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+
 import Header from "../components/committee/Header";
-import Stepper from "../components/committee/Stepper";
 import CommitteeSelector from "../components/committee/CommitteeSelector";
 import WorkModeBadge from "../components/committee/WorkModeBadge";
 import ValidationAlert from "../components/committee/ValidationAlert";
@@ -11,7 +11,12 @@ import getCommitteeConfig from "../components/committee/CommitteeConfig";
 
 export default function CommitteePage() {
   const navigate = useNavigate();
+  const { id } = useParams(); // ✅ รับ id จาก URL
 
+  // 🔍 debug (เอาออกได้ทีหลัง)
+  console.log("Committee Page ID:", id);
+
+  // ===== mock backend (อนาคตเปลี่ยนเป็น fetch ด้วย id) =====
   const backendData = {
     mode: "urgent",
     amount: 222,
@@ -45,13 +50,15 @@ export default function CommitteePage() {
         <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-emerald-500/10 blur-3xl rounded-full" />
       </div>
 
-      {/* Stepper */}
-      <Stepper activeStep={1} />
-
       {/* Header */}
       <Header />
 
-      {/* Mode / Value Badges */}
+      {/* 🔖 แสดง ID (เอาออกได้) */}
+      <div className="max-w-6xl mx-auto px-6 mt-2 text-sm text-slate-400">
+        Committee ID: <span className="text-emerald-400 font-medium">{id}</span>
+      </div>
+
+      {/* Mode / Value */}
       <WorkModeBadge mode={config.mode} amount={config.amount} />
 
       {/* Info */}
@@ -70,15 +77,17 @@ export default function CommitteePage() {
       {/* ===== Bottom Action Bar ===== */}
       <div className="fixed bottom-0 left-0 w-full z-50">
         <div className="relative">
-          {/* Glow */}
           <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-emerald-500/10 to-blue-500/10 blur-xl" />
 
           <div className="relative backdrop-blur-xl bg-slate-900/80 border-t border-white/10">
             <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
               {/* Back */}
-              <div onClick={() => navigate(-1)}>
-                <Button type="back" />
-              </div>
+              <button
+                onClick={() => navigate(-1)}
+                className="text-slate-300 hover:text-white transition"
+              >
+                ← ย้อนกลับ
+              </button>
 
               {/* Confirm */}
               <button
@@ -86,11 +95,12 @@ export default function CommitteePage() {
                   setTouchedSubmit(true);
                   if (hasError) return;
 
-                  // mock submit success
-                  alert("ส่งอีเมลยืนยันให้กรรมการทุกคนแล้ว!");
+                  alert(`บันทึกคณะกรรมการสำหรับงาน ID ${id} สำเร็จ`);
+                  
+                  // 🔜 ตัวอย่างไปหน้าถัดไปพร้อม id
+                  navigate(`/Committee/verify/${id}`);
                 }}
                 className={`
-                  relative
                   px-8 py-3 rounded-xl font-semibold tracking-wide
                   transition-all duration-300
                   ${
@@ -101,21 +111,19 @@ export default function CommitteePage() {
                         text-white
                         hover:from-emerald-500 hover:to-emerald-700
                         shadow-lg shadow-emerald-500/30
-                        hover:shadow-emerald-500/50
                         hover:-translate-y-0.5
                       `
                   }
                 `}
               >
-                <span className="relative z-10">ยืนยันการเลือกคณะกรรมการ</span>
-                <div className="absolute inset-0 bg-white/10 opacity-0 hover:opacity-100 transition-opacity rounded-xl" />
+                ยืนยันการเลือกคณะกรรมการ
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Spacer for fixed bar */}
+      {/* Spacer */}
       <div className="h-28" />
     </div>
   );

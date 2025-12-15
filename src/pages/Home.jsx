@@ -95,12 +95,16 @@ const Home = () => {
   };
 
   const handleStartApproval = (id) => {
-    navigate(`/committee`);
+    navigate(`/committee/${id}`);
   };
 
   const handleStartComplete = (id) => {
     navigate(`/completed/${id}`);
   };
+
+  const handleCommitteeVerify = (id) => {
+    navigate(`/committee/verify/${id}`);
+  }
 
   const handleFilterClick = (id) => {
     if (statusFilter === id) {
@@ -485,7 +489,7 @@ const Home = () => {
                           ) : (
                             // === กรณีอื่นๆ: ป้ายรอดำเนินการ ===
                             <button
-                              onClick={() => navigate("/Committee/verify")}
+                              onClick={() => handleCommitteeVerify(job.id)}
                               className="
     relative group
     flex items-center justify-center gap-2.5
