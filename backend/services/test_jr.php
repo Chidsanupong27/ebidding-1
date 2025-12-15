@@ -10,13 +10,13 @@ try {
     $stmt->execute();
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    echo "<h1>✅ เชื่อมต่อ Database 'jr' สำเร็จ!</h1>";
+    echo "<h1> เชื่อมต่อ Database 'jr' สำเร็จ!</h1>";
     echo "<pre>";
     print_r($result);
     echo "</pre>";
 
 } catch (PDOException $e) {
-    echo "<h1>❌ เกิดข้อผิดพลาด</h1>";
+    echo "<h1> เกิดข้อผิดพลาด</h1>";
     echo "<strong>Error Message:</strong> " . $e->getMessage();
 }
 ?>

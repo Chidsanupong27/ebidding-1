@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-// import { sendVerifyEmail } from "../components/committee/sendEmail";
 import Header from "../components/committee/Header";
 import Stepper from "../components/committee/Stepper";
 import CommitteeSelector from "../components/committee/CommitteeSelector";
@@ -12,6 +11,7 @@ import getCommitteeConfig from "../components/committee/CommitteeConfig";
 
 export default function CommitteePage() {
   const navigate = useNavigate();
+
   const backendData = {
     mode: "urgent",
     amount: 222,
@@ -25,113 +25,98 @@ export default function CommitteePage() {
 
   const [touchedSubmit, setTouchedSubmit] = useState(false);
 
-  const committeeEmails = {
-    manager: {
-      role: "ผู้จัดการเจ้าของงาน",
-      name: "นาย A",
-      email: "a@gmail.com",
-    },
-    unitManager: {
-      role: "ผู้จัดการต้นสังกัด",
-      name: "นาย B",
-      email: "b@gmail.com",
-    },
-    engineer: {
-      role: "วิศวกร",
-      name: "นาย C",
-      email: "c@gmail.com",
-    },
-    service: {
-      role: "บริการจ้างเหมา",
-      name: "นาย D",
-      email: "d@gmail.com",
-    },
-    purchasing: {
-      role: "พัสดุ",
-      name: "นาย E",
-      email: "e@gmail.com",
-    },
-  };
-
-  function generateOTP() {
-    return Math.floor(10000 + Math.random() * 90000).toString(); // 5 หลัก
-  }
-
   const handleUpdate = (key, value) => {
     setSelected((prev) => ({ ...prev, [key]: value }));
   };
 
-  // -------------------------
-  // ✅ Validation Logic
-  // -------------------------
+  // ===== Validation =====
   const requiredFields = config.roles
-    .filter((role) => role.required)
-    .map((role) => role.key);
+    .filter((r) => r.required)
+    .map((r) => r.key);
 
-  const missing = requiredFields.filter((key) => !selected[key]);
+  const missing = requiredFields.filter((k) => !selected[k]);
   const hasError = missing.length > 0;
 
   return (
-    <div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black text-slate-200 relative overflow-hidden">
+      {/* Ambient Glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-20 left-1/4 w-96 h-96 bg-blue-500/10 blur-3xl rounded-full" />
+        <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-emerald-500/10 blur-3xl rounded-full" />
+      </div>
+
+      {/* Stepper */}
       <Stepper activeStep={1} />
+
+      {/* Header */}
       <Header />
 
+      {/* Mode / Value Badges */}
       <WorkModeBadge mode={config.mode} amount={config.amount} />
+
+      {/* Info */}
       <CommitteeInfoBox />
+
+      {/* Validation */}
       <ValidationAlert show={touchedSubmit && hasError} />
 
+      {/* Selector */}
       <CommitteeSelector
         config={config}
         selected={selected}
         onChange={handleUpdate}
       />
 
-      {/* ปุ่มควบคุม */}
-      <div className="max-w-6xl mx-auto flex justify-between px-4 mt-10 mb-20">
-        {/* 🔙 Back */}
-        <div onClick={() => navigate(-1)}>
-          <Button type="back" />
+      {/* ===== Bottom Action Bar ===== */}
+      <div className="fixed bottom-0 left-0 w-full z-50">
+        <div className="relative">
+          {/* Glow */}
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-emerald-500/10 to-blue-500/10 blur-xl" />
+
+          <div className="relative backdrop-blur-xl bg-slate-900/80 border-t border-white/10">
+            <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+              {/* Back */}
+              <div onClick={() => navigate(-1)}>
+                <Button type="back" />
+              </div>
+
+              {/* Confirm */}
+              <button
+                onClick={() => {
+                  setTouchedSubmit(true);
+                  if (hasError) return;
+
+                  // mock submit success
+                  alert("ส่งอีเมลยืนยันให้กรรมการทุกคนแล้ว!");
+                }}
+                className={`
+                  relative
+                  px-8 py-3 rounded-xl font-semibold tracking-wide
+                  transition-all duration-300
+                  ${
+                    touchedSubmit && hasError
+                      ? "bg-slate-600 text-slate-300 cursor-not-allowed"
+                      : `
+                        bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-600
+                        text-white
+                        hover:from-emerald-500 hover:to-emerald-700
+                        shadow-lg shadow-emerald-500/30
+                        hover:shadow-emerald-500/50
+                        hover:-translate-y-0.5
+                      `
+                  }
+                `}
+              >
+                <span className="relative z-10">ยืนยันการเลือกคณะกรรมการ</span>
+                <div className="absolute inset-0 bg-white/10 opacity-0 hover:opacity-100 transition-opacity rounded-xl" />
+              </button>
+            </div>
+          </div>
         </div>
-    
-        <button
-          onClick={async () => {
-            setTouchedSubmit(true);
-            if (hasError) return;
-
-            const otp = generateOTP();
-
-            try {
-              for (const roleKey of Object.keys(committeeEmails)) {
-                const person = committeeEmails[roleKey];
-
-                await sendVerifyEmail({
-                  toEmail: person.email,
-                  toName: person.name,
-                  otp,
-                  role: person.role || roleKey,
-                });
-              }
-
-              alert("ส่งอีเมลยืนยันให้กรรมการทุกคนแล้ว!");
-              // TODO: navigate ไปหน้าถัดไป (เช่น summary หรือ verify page)
-              // navigate("/committee/verify");
-            } catch (err) {
-              console.error("ส่งเมลไม่สำเร็จ", err);
-              alert("เกิดข้อผิดพลาดในการส่งอีเมล!");
-            }
-          }}
-          className={`
-            px-6 py-3 rounded-xl text-white transition-all
-            ${
-              touchedSubmit && hasError
-                ? "bg-gray-400 cursor-not-allowed"
-                : "bg-green-600 hover:bg-green-700"
-            }
-          `}
-        >
-          ยืนยัน →
-        </button>
       </div>
+
+      {/* Spacer for fixed bar */}
+      <div className="h-28" />
     </div>
   );
 }

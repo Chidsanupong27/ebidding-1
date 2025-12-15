@@ -28,7 +28,7 @@ const Auction = () => {
             try {
                 setLoading(true);
                 // ⚠️ ตรวจสอบ URL ให้ตรงกับ Server ของคุณ (ถ้าใช้ Controller อาจต้องมี ?action=get_by_id)
-                const response = await fetch(`http://localhost/mro_sts/New%20folder/my-react-vite-tailwind-app/backend/src/routes/api.php?id=${id}`);
+                const response = await fetch(`http://localhost/Aut/SCG/backend/src/routes/api.php?id=${id}`);
                 const foundJob = await response.json();
 
                 // เช็คว่ามีข้อมูลและไม่มี Error
